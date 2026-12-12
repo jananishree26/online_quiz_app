@@ -1,0 +1,85 @@
+/* Custom styles for QuizMaster */
+
+body {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.min-vh-75 {
+    min-height: 70vh;
+}
+
+.hero-icon {
+    font-size: 8rem;
+    opacity: 0.9;
+}
+
+.feature-box {
+    transition: transform 0.2s;
+}
+
+.feature-box:hover {
+    transform: translateY(-3px);
+}
+
+.question-card {
+    background: #fff;
+    transition: box-shadow 0.2s;
+}
+
+.question-card:hover {
+    box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.08);
+}
+
+.option-item {
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.option-item:hover {
+    background-color: #f0f7ff !important;
+    border-color: #0d6efd !important;
+}
+
+.option-item input[type="radio"] {
+    margin-top: 0.35rem;
+}
+
+.card {
+    border-radius: 0.75rem;
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+.table th {
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+footer {
+    margin-top: auto;
+}
+
+/* Score badges */
+.badge.fs-6 {
+    font-size: 1rem !important;
+    padding: 0.4em 0.7em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-icon {
+        font-size: 5rem;
+        margin-top: 2rem;
+    }
+}

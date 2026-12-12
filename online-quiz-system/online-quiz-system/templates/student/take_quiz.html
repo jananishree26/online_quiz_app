@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Taking Quiz - {{ quiz.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card shadow border-0">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">{{ quiz.title }}</h4>
+                <span class="badge bg-light text-primary fs-6">
+                    <i class="bi bi-clock"></i> {{ quiz.duration_minutes }} minutes
+                </span>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('submit_quiz', attempt_id=attempt.id) }}" id="quizForm">
+                    {% for q in questions %}
+                    <div class="question-card border rounded p-4 mb-4">
+                        <div class="d-flex justify-content-between mb-3">
+                            <h5 class="mb-0">Question {{ loop.index }} of {{ questions|length }}</h5>
+                            <span class="badge bg-secondary">{{ q.marks }} mark(s)</span>
+                        </div>
+                        <p class="fs-5 mb-3">{{ q.question_text }}</p>
+                        
+                        <div class="options">
+                            <div class="form-check mb-2 p-3 border rounded option-item">
+                                <input class="form-check-input" type="radio" name="question_{{ q.id }}" 
+                                       id="q{{ q.id }}_a" value="A" required>
+                                <label class="form-check-label w-100" for="q{{ q.id }}_a">
+                                    <strong>A)</strong> {{ q.option_a }}
+                                </label>
+                            </div>
+                            <div class="form-check mb-2 p-3 border rounded option-item">
+                                <input class="form-check-input" type="radio" name="question_{{ q.id }}" 
+                                       id="q{{ q.id }}_b" value="B">
+                                <label class="form-check-label w-100" for="q{{ q.id }}_b">
+                                    <strong>B)</strong> {{ q.option_b }}
+                                </label>
+                            </div>
+                            <div class="form-check mb-2 p-3 border rounded option-item">
+                                <input class="form-check-input" type="radio" name="question_{{ q.id }}" 
+                                       id="q{{ q.id }}_c" value="C">
+                                <label class="form-check-label w-100" for="q{{ q.id }}_c">
+                                    <strong>C)</strong> {{ q.option_c }}
+                                </label>
+                            </div>
+                            <div class="form-check mb-2 p-3 border rounded option-item">
+                                <input class="form-check-input" type="radio" name="question_{{ q.id }}" 
+                                       id="q{{ q.id }}_d" value="D">
+                                <label class="form-check-label w-100" for="q{{ q.id }}_d">
+                                    <strong>D)</strong> {{ q.option_d }}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-success btn-lg px-5" 
+                                onclick="return confirm('Are you sure you want to submit the quiz?')">
+                            <i class="bi bi-check2-circle"></i> Submit Quiz
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Highlight selected option
+    document.querySelectorAll('.option-item').forEach(item => {
+        item.addEventListener('click', function() {
+            const radio = this.querySelector('input[type="radio"]');
+            radio.checked = true;
+            
+            // Remove highlight from siblings
+            this.parentElement.querySelectorAll('.option-item').forEach(sib => {
+                sib.classList.remove('border-primary', 'bg-light');
+            });
+            this.classList.add('border-primary', 'bg-light');
+        });
+    });
+</script>
+{% endblock %}

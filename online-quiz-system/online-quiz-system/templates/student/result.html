@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Quiz Result - QuizMaster{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- Score Card -->
+        <div class="card shadow border-0 mb-4 text-center">
+            <div class="card-body p-5">
+                <h3 class="mb-3">{{ attempt.quiz.title }}</h3>
+                
+                {% if attempt.percentage >= 70 %}
+                    <div class="display-1 text-success mb-2">🎉</div>
+                    <h4 class="text-success">Excellent!</h4>
+                {% elif attempt.percentage >= 40 %}
+                    <div class="display-1 text-warning mb-2">👍</div>
+                    <h4 class="text-warning">Good Effort!</h4>
+                {% else %}
+                    <div class="display-1 text-danger mb-2">📚</div>
+                    <h4 class="text-danger">Keep Practicing!</h4>
+                {% endif %}
+
+                <div class="row justify-content-center mt-4">
+                    <div class="col-4">
+                        <div class="border rounded p-3">
+                            <h2 class="mb-0 text-primary">{{ attempt.score }}</h2>
+                            <small class="text-muted">Score</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-3">
+                            <h2 class="mb-0">{{ attempt.total_marks }}</h2>
+                            <small class="text-muted">Total</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-3">
+                            <h2 class="mb-0 {% if attempt.percentage >= 70 %}text-success{% elif attempt.percentage >= 40 %}text-warning{% else %}text-danger{% endif %}">
+                                {{ attempt.percentage }}%
+                            </h2>
+                            <small class="text-muted">Percentage</small>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-muted mt-3 mb-0">
+                    Completed on {{ attempt.completed_at.strftime('%d %B %Y at %I:%M %p') if attempt.completed_at else '' }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Detailed Answers -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="bi bi-list-check"></i> Detailed Review</h5>
+            </div>
+            <div class="card-body">
+                {% for ans in answers %}
+                    {% set q = questions[ans.question_id] %}
+                    <div class="border rounded p-3 mb-3 {% if ans.is_correct %}border-success{% else %}border-danger{% endif %}">
+                        <div class="d-flex justify-content-between">
+                            <strong>Q{{ loop.index }}. {{ q.question_text }}</strong>
+                            {% if ans.is_correct %}
+                                <span class="badge bg-success">Correct</span>
+                            {% else %}
+                                <span class="badge bg-danger">Wrong</span>
+                            {% endif %}
+                        </div>
+                        <div class="mt-2 small">
+                            <p class="mb-1">
+                                Your Answer: 
+                                <strong class="{% if ans.is_correct %}text-success{% else %}text-danger{% endif %}">
+                                    {{ ans.selected_option or 'Not Answered' }}
+                                    {% if ans.selected_option == 'A' %} - {{ q.option_a }}
+                                    {% elif ans.selected_option == 'B' %} - {{ q.option_b }}
+                                    {% elif ans.selected_option == 'C' %} - {{ q.option_c }}
+                                    {% elif ans.selected_option == 'D' %} - {{ q.option_d }}
+                                    {% endif %}
+                                </strong>
+                            </p>
+                            {% if not ans.is_correct %}
+                            <p class="mb-0 text-success">
+                                Correct Answer: <strong>{{ q.correct_option }}
+                                {% if q.correct_option == 'A' %} - {{ q.option_a }}
+                                {% elif q.correct_option == 'B' %} - {{ q.option_b }}
+                                {% elif q.correct_option == 'C' %} - {{ q.option_c }}
+                                {% elif q.correct_option == 'D' %} - {{ q.option_d }}
+                                {% endif %}
+                                </strong>
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            {% if current_user.role == 'admin' %}
+                <a href="{{ url_for('admin_results') }}" class="btn btn-outline-primary">Back to Results</a>
+            {% else %}
+                <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary">
+                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

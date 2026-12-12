@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Home - QuizMaster{% endblock %}
+
+{% block content %}
+<div class="row align-items-center min-vh-75">
+    <div class="col-lg-6">
+        <h1 class="display-4 fw-bold text-primary mb-3">
+            Welcome to <span class="text-dark">QuizMaster</span>
+        </h1>
+        <p class="lead text-muted mb-4">
+            A complete Online Quiz Management System built with Python Flask, SQLite and Bootstrap.
+            Create quizzes, take tests, and track your performance.
+        </p>
+        <div class="d-flex gap-3">
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg px-4">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+            <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg px-4">
+                <i class="bi bi-person-plus"></i> Register
+            </a>
+        </div>
+
+        <div class="mt-5">
+            <h5 class="text-muted">Demo Credentials:</h5>
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <div class="card border-primary">
+                        <div class="card-body py-2">
+                            <strong>Admin</strong><br>
+                            <small>username: <code>admin</code></small><br>
+                            <small>password: <code>admin123</code></small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-success">
+                        <div class="card-body py-2">
+                            <strong>Student</strong><br>
+                            <small>username: <code>student</code></small><br>
+                            <small>password: <code>student123</code></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 text-center">
+        <div class="hero-icon">
+            <i class="bi bi-mortarboard-fill display-1 text-primary"></i>
+        </div>
+        <div class="row mt-4 g-3">
+            <div class="col-4">
+                <div class="feature-box p-3 bg-light rounded">
+                    <i class="bi bi-shield-check text-primary fs-3"></i>
+                    <p class="mb-0 small mt-2">Secure Auth</p>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="feature-box p-3 bg-light rounded">
+                    <i class="bi bi-database text-primary fs-3"></i>
+                    <p class="mb-0 small mt-2">SQL Database</p>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="feature-box p-3 bg-light rounded">
+                    <i class="bi bi-graph-up text-primary fs-3"></i>
+                    <p class="mb-0 small mt-2">Live Results</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

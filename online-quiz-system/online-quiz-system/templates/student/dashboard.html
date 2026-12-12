@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard - QuizMaster{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-house"></i> Student Dashboard</h2>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="bi bi-journal-text"></i> Available Quizzes</h5>
+            </div>
+            <div class="card-body">
+                {% if quizzes %}
+                    {% for quiz in quizzes %}
+                    <div class="border rounded p-3 mb-3 d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">{{ quiz.title }}</h5>
+                            <p class="text-muted mb-1 small">{{ quiz.description or 'No description' }}</p>
+                            <span class="badge bg-secondary">{{ quiz.questions|length }} Questions</span>
+                            <span class="badge bg-info">{{ quiz.duration_minutes }} mins</span>
+                        </div>
+                        <div>
+                            {% set ns = namespace(taken=false, attempt_id=None) %}
+                            {% for att in my_attempts %}
+                                {% if att.quiz_id == quiz.id %}
+                                    {% set ns.taken = true %}
+                                    {% set ns.attempt_id = att.id %}
+                                {% endif %}
+                            {% endfor %}
+                            
+                            {% if ns.taken %}
+                                <a href="{{ url_for('view_result', attempt_id=ns.attempt_id) }}" 
+                                   class="btn btn-outline-success">
+                                    <i class="bi bi-eye"></i> View Result
+                                </a>
+                            {% else %}
+                                <a href="{{ url_for('start_quiz', quiz_id=quiz.id) }}" class="btn btn-primary">
+                                    <i class="bi bi-play-fill"></i> Start Quiz
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-journal-x display-4"></i>
+                        <p class="mt-2">No active quizzes available.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="bi bi-trophy"></i> My Results</h5>
+            </div>
+            <div class="card-body">
+                {% if my_attempts %}
+                    {% for att in my_attempts %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <div>
+                            <strong class="d-block">{{ att.quiz.title }}</strong>
+                            <small class="text-muted">{{ att.completed_at.strftime('%d %b %Y') if att.completed_at else '' }}</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge {% if att.percentage >= 70 %}bg-success{% elif att.percentage >= 40 %}bg-warning text-dark{% else %}bg-danger{% endif %} fs-6">
+                                {{ att.percentage }}%
+                            </span>
+                            <br>
+                            <a href="{{ url_for('view_result', attempt_id=att.id) }}" class="small">Details</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted text-center mb-0">No attempts yet. Start a quiz!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
